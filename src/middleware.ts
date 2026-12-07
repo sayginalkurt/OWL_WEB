@@ -1,7 +1,17 @@
+import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
+import { isUnprefixedLegalPath } from "./lib/legal/routes";
 
-export default createMiddleware(routing);
+const handleI18n = createMiddleware(routing);
+
+export default function middleware(request: NextRequest) {
+  if (isUnprefixedLegalPath(request.nextUrl.pathname)) {
+    return NextResponse.next();
+  }
+
+  return handleI18n(request);
+}
 
 export const config = {
   matcher: [

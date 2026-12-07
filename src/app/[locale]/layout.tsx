@@ -4,7 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { CookieConsentBanner } from "@/components/layout/cookie-consent-banner";
+import { CookieConsentGate } from "@/components/layout/cookie-consent-gate";
 import { buildJsonLd } from "@/components/seo/jsonld";
 import { organizationSchema } from "@/lib/seo/schema/organization";
 import { websiteSchema } from "@/lib/seo/schema/website";
@@ -36,7 +36,7 @@ export default async function LocaleLayout({
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />
-        <CookieConsentBanner />
+        <CookieConsentGate />
       </div>
     </NextIntlClientProvider>
   );

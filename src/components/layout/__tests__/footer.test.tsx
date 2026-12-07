@@ -14,6 +14,7 @@ vi.mock('next-intl', () => ({
         legal: 'Legal',
         privacy: 'Privacy Policy',
         terms: 'Terms of Service',
+        deletion: 'User Data Deletion Instructions',
         rights: 'All rights reserved.',
         uk: 'United Kingdom',
         turkey: 'Türkiye',
@@ -65,5 +66,21 @@ describe('Footer', () => {
 
     expect(screen.getByRole('link', { name: 'EconImpact' })).toBeInTheDocument()
     expect(screen.getByText(/OWL Intelligence A\.Ş\./)).toBeInTheDocument()
+  })
+
+  it('links to the public privacy, terms, and deletion pages', () => {
+    render(<Footer />)
+
+    expect(screen.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute(
+      'href',
+      '/privacy-policy',
+    )
+    expect(screen.getByRole('link', { name: 'Terms of Service' })).toHaveAttribute(
+      'href',
+      '/terms-of-service',
+    )
+    expect(
+      screen.getByRole('link', { name: 'User Data Deletion Instructions' }),
+    ).toHaveAttribute('href', '/data-deletion')
   })
 })

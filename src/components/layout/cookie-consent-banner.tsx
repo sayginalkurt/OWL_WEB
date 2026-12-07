@@ -3,35 +3,18 @@
 import { useEffect, useState } from "react";
 import { useLocale } from "next-intl";
 import { Button } from "@/components/ui/button";
+import {
+  COOKIE_CONSENT_KEY,
+  hasAcceptedCookieConsent,
+  persistCookieConsent,
+} from "@/lib/cookie-consent";
+import { legalHref } from "@/lib/legal/routes";
 import { getLegalContent } from "./legal-content";
-import { LegalDocumentDialog } from "./legal-document-dialog";
 
-export const COOKIE_CONSENT_KEY = "owl-cookie-consent";
-
-function hasAcceptedCookieConsent() {
-  if (typeof document === "undefined" || typeof window === "undefined") {
-    return false;
-  }
-
-  const cookieAccepted = document.cookie
-    .split(";")
-    .some((entry) => entry.trim() === `${COOKIE_CONSENT_KEY}=accepted`);
-
-  return cookieAccepted || window.localStorage.getItem(COOKIE_CONSENT_KEY) === "accepted";
-}
-
-function persistCookieConsent() {
-  if (typeof document !== "undefined") {
-    document.cookie = `${COOKIE_CONSENT_KEY}=accepted; Path=/; Max-Age=31536000; SameSite=Lax`;
-  }
-
-  if (typeof window !== "undefined") {
-    window.localStorage.setItem(COOKIE_CONSENT_KEY, "accepted");
-  }
-}
+export { COOKIE_CONSENT_KEY };
 
 export function CookieConsentBanner() {
-  const locale = useLocale();
+  const locale = useLocale() === "tr" ? "tr" : "en";
   const copy = getLegalContent(locale).cookie;
   const [ready, setReady] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -70,16 +53,18 @@ export function CookieConsentBanner() {
               {copy.body}
             </p>
             <div className="mt-3 flex flex-wrap gap-3">
-              <LegalDocumentDialog
-                documentKey="privacy"
-                triggerLabel={copy.privacyLabel}
-                className="rounded-full border border-border/70 px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted"
-              />
-              <LegalDocumentDialog
-                documentKey="terms"
-                triggerLabel={copy.termsLabel}
-                className="rounded-full border border-border/70 px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted"
-              />
+              <a
+                href={legalHref(locale, "privacy-policy")}
+                className="rounded-full border border-border/70 px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                {copy.privacyLabel}
+              </a>
+              <a
+                href={legalHref(locale, "terms-of-service")}
+                className="rounded-full border border-border/70 px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                {copy.termsLabel}
+              </a>
             </div>
           </div>
 

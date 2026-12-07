@@ -22,12 +22,14 @@ describe("CookieConsentBanner", () => {
     expect(
       screen.getByRole("button", { name: "Accept Cookies" })
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Privacy Policy" })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Terms of Use" })
-    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute(
+      "href",
+      "/privacy-policy"
+    );
+    expect(screen.getByRole("link", { name: "Terms of Service" })).toHaveAttribute(
+      "href",
+      "/terms-of-service"
+    );
   });
 
   it("stays hidden after consent was already stored", async () => {

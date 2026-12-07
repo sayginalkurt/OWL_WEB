@@ -166,7 +166,7 @@ const legalContent: Record<"en" | "tr", LegalCopy> = {
         "We use essential cookies and limited analytics-related storage to operate the site, remember basic preferences, and understand overall usage patterns. You can review the details in our Privacy Policy and Terms of Use.",
       accept: "Accept Cookies",
       privacyLabel: "Privacy Policy",
-      termsLabel: "Terms of Use",
+      termsLabel: "Terms of Service",
     },
   },
   tr: {

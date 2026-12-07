@@ -3,14 +3,19 @@
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { LegalDocumentDialog } from "./legal-document-dialog";
 import { getLegalContent } from "./legal-content";
+import { legalHref, type LegalSlug } from "@/lib/legal/routes";
 
 export function Footer() {
-  const locale = useLocale();
+  const locale = useLocale() === "tr" ? "tr" : "en";
   const t = useTranslations("footer");
   const nav = useTranslations("nav");
   const legalCopy = getLegalContent(locale);
+  const legalLinks: Array<{ slug: LegalSlug; label: string }> = [
+    { slug: "privacy-policy", label: t("privacy") },
+    { slug: "terms-of-service", label: t("terms") },
+    { slug: "data-deletion", label: t("deletion") },
+  ];
 
   return (
     <footer className="relative z-[12] border-t border-border/40 bg-background">
@@ -109,18 +114,16 @@ export function Footer() {
           <div>
             <h3 className="text-sm font-semibold">{t("legal")}</h3>
             <ul className="mt-3 space-y-2">
-              <li>
-                <LegalDocumentDialog
-                  documentKey="privacy"
-                  triggerLabel={legalCopy.privacy.label}
-                />
-              </li>
-              <li>
-                <LegalDocumentDialog
-                  documentKey="terms"
-                  triggerLabel={legalCopy.terms.label}
-                />
-              </li>
+              {legalLinks.map((item) => (
+                <li key={item.slug}>
+                  <a
+                    href={legalHref(locale, item.slug)}
+                    className="rounded-sm text-sm text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
